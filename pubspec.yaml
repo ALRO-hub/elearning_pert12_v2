@@ -1,0 +1,33 @@
+name: elearning_pert12_v2
+description: "A new Flutter project for E-Learning Pertemuan 12."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Helper & Network Dependencies
+  http: ^1.1.2
+  shared_preferences: ^2.2.2
+  intl: ^0.19.0
+  cached_network_image: ^3.3.1
+  image_picker: ^1.0.7
+  http_parser: ^4.0.2
+  email_validator: ^2.1.1
+  fluttertoast: ^8.2.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
