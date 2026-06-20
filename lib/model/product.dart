@@ -11,6 +11,7 @@ class Product {
   final String imageUrl;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final List<Category>? categories;
 
   Product({
     required this.id,
@@ -21,15 +22,24 @@ class Product {
     required this.imageUrl,
     required this.createdAt,
     required this.updatedAt,
+    this.categories,
   });
 
   factory Product.fromJson(Map<String, dynamic> json) {
     String rawImage = json['image_url'] ?? json['image'] ?? '';
     
+    var categoryList = json['categories'];
+    List<Category> parsedCategories = [];
+    if (categoryList != null && categoryList is List) {
+      parsedCategories = categoryList
+          .map((categoryJson) => Category.fromJson(categoryJson))
+          .toList();
+    }
+
     return Product(
       id: json['id'] ?? 0,
       name: json['name'] ?? '',
-      descriptions: json['descriptions'] ?? '',
+      descriptions: json['descriptions'] ?? json['description'] ?? '',
       price: json['price'] ?? 0,
       stock: json['stock'] ?? 0,
       imageUrl: ApiService.getImageUrl(rawImage), 
@@ -39,6 +49,7 @@ class Product {
       updatedAt: json['updated_at'] != null
           ? DateTime.parse(json['updated_at'])
           : DateTime.now(),
+      categories: parsedCategories,
     );
   }
 
@@ -52,6 +63,7 @@ class Product {
       'image_url': imageUrl,
       'created_at': createdAt.toIso8601String(),
       'updated_at': updatedAt.toIso8601String(),
+      'categories': categories?.map((e) => e.toJson()).toList(),
     };
   }
 
@@ -65,4 +77,28 @@ class Product {
 
   String get stockStatus => stock > 0 ? 'Tersedia: $stock' : 'Stok Habis';
   Color get stockColor => stock > 0 ? Colors.green : Colors.red;
+}
+
+class Category {
+  final int id;
+  final String name;
+
+  Category({
+    required this.id,
+    required this.name,
+  });
+
+  factory Category.fromJson(Map<String, dynamic> json) {
+    return Category(
+      id: json['id'] ?? 0,
+      name: json['name'] ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+    };
+  }
 }

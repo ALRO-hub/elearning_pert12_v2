@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:intl/intl.dart';
 
-import 'package:elearning_pert12_v2/model/product.dart'; // Impor bersih tanpa alias
+import 'package:elearning_pert12_v2/model/product.dart'; 
 import 'package:elearning_pert12_v2/produk/add_product.dart';
-import 'package:elearning_pert12_v2/produk/detail_product.dart';
+import 'package:elearning_pert12_v2/produk/detail_product.dart'; // Memastikan impor kelas detail tepat
 import 'package:elearning_pert12_v2/service/api_service.dart';
 
 class ProductListScreen extends StatefulWidget {
@@ -15,7 +15,7 @@ class ProductListScreen extends StatefulWidget {
 }
 
 class _ProductListScreenState extends State<ProductListScreen> {
-  List<Product> _products = []; // Menggunakan tipe Product yang aman dan sinkron
+  List<Product> _products = []; 
   bool _isLoading = true;
   String? _errorMessage;
 
@@ -36,7 +36,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
       final products = await ApiService.getProducts();
       if (!mounted) return;
       setState(() {
-        _products = products; // Berjalan lancar tanpa error invalid_assignment!
+        _products = products; 
         _isLoading = false;
       });
     } catch (e) {
@@ -157,7 +157,11 @@ class _ProductListScreenState extends State<ProductListScreen> {
                       width: 50, 
                       height: 50, 
                       fit: BoxFit.cover,
-                      placeholder: (context, url) => const CircularProgressIndicator(),
+                      placeholder: (context, url) => const SizedBox(
+                        width: 50,
+                        height: 50,
+                        child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+                      ),
                       errorWidget: (context, url, error) => const Icon(Icons.broken_image, size: 50),
                     )
                   : const Icon(Icons.image, size: 50),
@@ -198,11 +202,13 @@ class _ProductListScreenState extends State<ProductListScreen> {
                   ),
                 ],
               ),
-              onTap: () {
-                Navigator.push(
+              onTap: () async {
+                // REVISI: Mengubah ke DetailProductScreen dan menangkap sinyal refresh saat kembali
+                final result = await Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => ProductDetailScreen(product: product)),
+                  MaterialPageRoute(builder: (context) => DetailProductScreen(product: product)),
                 );
+                if (result == true) _fetchProducts();
               },
             ),
           );

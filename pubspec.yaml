@@ -14,8 +14,8 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   # Helper & Network Dependencies
-  http: ^1.1.2
-  shared_preferences: ^2.2.2
+  http: ^1.2.0
+  shared_preferences: ^2.2.3
   intl: ^0.19.0
   cached_network_image: ^3.3.1
   image_picker: ^1.0.7
@@ -26,8 +26,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
   flutter_lints: ^3.0.0
 
+# FIX INDENTASI: Bagian ini harus rata kiri tanpa spasi di depannya
 flutter:
   uses-material-design: true
