@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1017460844424",
+    "project_id": "elearning-pert12-v2",
+    "storage_bucket": "elearning-pert12-v2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1017460844424:android:d5606d7fd86ee993a3fc3d",
+        "android_client_info": {
+          "package_name": "com.example.elearning_pert12_v2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCW5NBjHVaITgobzH8m6ZycACzZ573rqy8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
